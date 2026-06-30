@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+data/*.sqlite3
+data/local_vectors.json
+data/chroma/
+data/raw_pdfs/*
+!data/raw_pdfs/.gitkeep
