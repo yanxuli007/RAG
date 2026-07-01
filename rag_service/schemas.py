@@ -4,29 +4,56 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
-# 创建五个数据模型
+
 class ApiResponse(BaseModel):
     success: bool
     message: str
     data: dict[str, Any] = Field(default_factory=dict)
 
 
+class FileRef(BaseModel):
+    fileId: str | None = None
+    fileName: str | None = None
+    fileUrl: str | None = None
+    fileType: str | None = None
+    size: int | None = None
+
+
+class ConversationMessage(BaseModel):
+    role: str
+    content: str = ""
+    files: list[FileRef] = Field(default_factory=list)
+    timestamp: str | None = None
+
+
+class ConversationUpsertRequest(BaseModel):
+    id: str | None = None
+    userId: str
+    title: str | None = None
+    summary: str | None = None
+    messages: list[ConversationMessage]
+
+
 class RetrieveRequest(BaseModel):
     conversationId: str | None = None
-    message: str
+    userId: str | None = None
+    message: str = ""
     topK: int | None = 5
-    # fordata:图片数据，音频等非文本数据
+    files: list[FileRef] = Field(default_factory=list)
 
 
 class PendingCreateRequest(BaseModel):
-    dialogue: str
+    summary: str | None = None
+    sourceUserId: str | None = None
+    dialogue: str | list[ConversationMessage]
     source: str | None = "backend"
 
-# 例如，ids = [1, 2, 3]
+
+# 兼容旧批量接口，例如 ids = [1, 2, 3]。
 class BatchIdsRequest(BaseModel):
     ids: list[int]
 
-# 知识库检索出来的一条文本片段结果
+
 class ChunkResult(BaseModel):
     chunkId: str
     content: str
@@ -34,4 +61,3 @@ class ChunkResult(BaseModel):
     source: str | None = None
     documentId: str | None = None
     metadata: dict[str, Any] = Field(default_factory=dict)
-

@@ -1,5 +1,12 @@
 __pycache__/
 *.pyc
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.webp
+*.svg
 data/*.sqlite3
 data/local_vectors.json
 data/chroma/
